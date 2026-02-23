@@ -20,7 +20,7 @@ from .hardware import (
     HardwareResource,
     NodeHardwareConfig,
 )
-from .robots import FrankaConfig, FrankaHWInfo
+from .robots import FrankaConfig, FrankaHWInfo, YamConfig, YamHWInfo
 
 __all__ = [
     "AcceleratorUtil",
@@ -33,4 +33,6 @@ __all__ = [
     "NodeHardwareConfig",
     "FrankaConfig",
     "FrankaHWInfo",
+    "YamConfig",
+    "YamHWInfo",
 ]

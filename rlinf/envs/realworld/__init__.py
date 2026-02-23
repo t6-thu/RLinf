@@ -14,6 +14,8 @@
 
 from .franka import FrankaEnv, FrankaRobotConfig, FrankaRobotState, tasks
 from .realworld_env import RealWorldEnv
+from .yam import YamEnv, YamRobotConfig
+from .yam import tasks as yam_tasks
 
 RealWorldEnv.realworld_setup()
 
@@ -23,4 +25,7 @@ __all__ = [
     "FrankaRobotState",
     "tasks",
     "RealWorldEnv",
+    "YamEnv",
+    "YamRobotConfig",
+    "yam_tasks",
 ]

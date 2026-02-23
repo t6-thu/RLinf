@@ -87,7 +87,8 @@ class RewardWorker(Worker):
         )
 
     def _compute_rule_based_rewards(self, rollout_result: RolloutResult):
-        # Decode only the generated tokens; response_ids are already the post-prompt tokens
+        # Decode only the generated tokens; response_ids are
+         already the post-prompt tokens
         texts = rollout_result.response_texts
         if texts is None:
             texts = self.tokenizer.batch_decode(

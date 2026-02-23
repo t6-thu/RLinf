@@ -13,5 +13,6 @@
 # limitations under the License.
 
 from .franka import FrankaConfig, FrankaHWInfo
+from .yam import YamConfig, YamHWInfo
 
-__all__ = ["FrankaConfig", "FrankaHWInfo"]
+__all__ = ["FrankaConfig", "FrankaHWInfo", "YamConfig", "YamHWInfo"]
