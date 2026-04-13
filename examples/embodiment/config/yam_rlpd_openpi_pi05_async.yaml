@@ -12,29 +12,31 @@ hydra:
   searchpath:
     - file://${oc.env:EMBODIED_PATH}/config/
 
-# ── Cluster: Cloud (rank 0, 8x L20X) + Edge (rank 1, Yam robot) ──
+# ── Cluster: Single-node Edge (Yam robot) ──
 cluster:
-  num_nodes: 2
+  num_nodes: 1
   component_placement:
     actor:
-      node_group: cloud
+      node_group: edge
       placement: 0  # 1 GPU for actor training
     rollout:
-      node_group: cloud
+      node_group: edge
       placement: 0  # Same GPU for rollout
     env:
-      node_group: yam
+      node_group: edge
       placement: 0  # Yam robot hardware rank
   node_groups:
-    - label: cloud
+    - label: edge
       node_ranks: 0
-    - label: yam
-      node_ranks: 1
       hardware:
         type: Yam
         configs:
           - can_channel: "can0"
-            node_rank: 1
+            node_rank: 0
+            # Order: first = wrist_1 (see env/realworld_yam.yaml main_image_key). Swap if needed.
+            camera_serials:
+              - "218622278369"
+              - "218622271309"
 
 # ── Runner ──
 runner:
@@ -89,16 +91,16 @@ algorithm:
   # Online replay buffer
   replay_buffer:
     enable_cache: True
-    cache_size: 200
+    cache_size: 50
     min_buffer_size: 2
-    sample_window_size: 200
+    sample_window_size: 50
     auto_save: True
 
   # Offline demo buffer (50/50 mix with online data)
   demo_buffer:
     enable_cache: True
-    cache_size: 200
-    sample_window_size: 200
+    cache_size: 50
+    sample_window_size: 50
     load_path: "/path/to/demo_data"   # TODO: replace with actual demo data path
     auto_save: False
 
@@ -127,8 +129,11 @@ env:
     override_cfg:
       is_dummy: False
       can_channel: "can0"
+      camera_serials:
+        - "218622278369"
+        - "218622271309"
       gripper_type: "crank_4310"
-      task_name: "yam manipulation"
+      task_name: "pick paper cup and place it on the paper plate"
       reset_joint_pos: [0.0, 0.815, 0.877, -0.594, 0.0, 0.0, 0.988]
       step_frequency: 10.0
       max_num_steps: 100
@@ -139,8 +144,11 @@ env:
     override_cfg:
       is_dummy: False
       can_channel: "can0"
+      camera_serials:
+        - "218622278369"
+        - "218622271309"
       gripper_type: "crank_4310"
-      task_name: "yam manipulation"
+      task_name: "pick paper cup and place it on the paper plate"
       reset_joint_pos: [0.0, 0.815, 0.877, -0.594, 0.0, 0.0, 0.988]
       step_frequency: 10.0
       max_num_steps: 100
@@ -149,7 +157,7 @@ env:
 rollout:
   group_name: "RolloutGroup"
   generation_backend: "huggingface"
-  enable_offload: False
+  enable_offload: True
   pipeline_stage_num: 1
   sync_weight_nccl_max_ctas: 32
 
@@ -159,10 +167,10 @@ rollout:
   unnorm_key: null
 
   model:
-    model_path: "/path/to/pi05-checkpoint"    # TODO: replace with actual pi0.5 checkpoint path
+    model_path: "/home/t6/Documents/RLinf/checkpoints/openpi/"    # TODO: replace with actual pi0.5 checkpoint path
     precision: ${actor.model.precision}
 
-  enable_torch_compile: True
+  enable_torch_compile: False
   enable_cuda_graph: False
 
 # ── Actor ──
@@ -170,13 +178,13 @@ actor:
   group_name: "ActorGroup"
   training_backend: "fsdp"
 
-  micro_batch_size: 32
-  global_batch_size: 32
+  micro_batch_size: 4
+  global_batch_size: 4
   seed: 1234
-  enable_offload: False
+  enable_offload: True
 
   model:
-    model_path: "/path/to/pi05-checkpoint"    # TODO: replace with actual pi0.5 checkpoint path
+    model_path: "/home/t6/Documents/RLinf/checkpoints/openpi/"    # TODO: replace with actual pi0.5 checkpoint path
     model_type: "openpi"
     add_value_head: False
     action_dim: 7
@@ -184,7 +192,7 @@ actor:
     num_steps: 5
 
     openpi:
-      config_name: "pi05_libero"    # TODO: may need a pi05_yam config
+      config_name: "pi05_yam"
       num_images_in_input: 1
       noise_method: "flow_sde"
       action_horizon: 10

@@ -13,6 +13,9 @@ max_steps_per_rollout_epoch: 100
 max_episode_steps: 100
 use_spacemouse: False
 no_gripper: False
+use_relative_frame: False
+use_euler_wrapper: False
+keyboard_reward_wrapper: "single_stage"
 main_image_key: wrist_1
 
 video_cfg:

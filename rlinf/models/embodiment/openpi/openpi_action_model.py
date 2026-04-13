@@ -318,18 +318,32 @@ class OpenPi0ForRLActionPrediction(PI0Pytorch, BasePolicy):
         for key, value in processed_obs.items():
             if isinstance(value, list):
                 processed_obs[key] = [
-                    item.to(device=device).contiguous()
-                    if torch.is_tensor(item)
-                    else item
+                    (
+                        item.to(device=device, dtype=torch.float32).contiguous()
+                        if torch.is_tensor(item) and item.is_floating_point()
+                        else item.to(device=device).contiguous()
+                        if torch.is_tensor(item)
+                        else item
+                    )
                     for item in value
                 ]
             elif torch.is_tensor(value):
-                processed_obs[key] = value.to(device=device).contiguous()
+                if value.is_floating_point():
+                    processed_obs[key] = value.to(
+                        device=device, dtype=torch.float32
+                    ).contiguous()
+                else:
+                    processed_obs[key] = value.to(device=device).contiguous()
             elif isinstance(value, dict):
                 for sub_key, sub_value in value.items():
-                    processed_obs[key][sub_key] = sub_value.to(
-                        device=device
-                    ).contiguous()
+                    if sub_value.is_floating_point():
+                        processed_obs[key][sub_key] = sub_value.to(
+                            device=device, dtype=torch.float32
+                        ).contiguous()
+                    else:
+                        processed_obs[key][sub_key] = sub_value.to(
+                            device=device
+                        ).contiguous()
         return processed_obs
 
     def predict_action_batch(

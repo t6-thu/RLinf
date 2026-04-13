@@ -32,3 +32,5 @@ openpi:
   value_after_vlm: False
   value_vlm_mode: "mean_token"
   detach_critic_input: null
+  # True = full bfloat16 VLM (~half VRAM vs float32; required for many 8GB GPUs). False = full float32.
+  use_bfloat16: true

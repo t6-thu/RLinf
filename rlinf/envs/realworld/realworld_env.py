@@ -85,16 +85,22 @@ class RealWorldEnv(gym.Env):
         )
         if self.cfg.get("no_gripper", True):
             env = GripperCloseEnv(env)
-        if not env.config.is_dummy and self.cfg.get("use_spacemouse", True):
+
+        # gym.make may wrap env with OrderEnforcing/TimeLimit, so access config
+        # through the unwrapped base env.
+        base_env = env.unwrapped
+        if not base_env.config.is_dummy and self.cfg.get("use_spacemouse", True):
             env = SpacemouseIntervention(env)
-        if not env.config.is_dummy and self.cfg.get("keyboard_reward_wrapper", None):
+        if not base_env.config.is_dummy and self.cfg.get("keyboard_reward_wrapper", None):
             if self.cfg.keyboard_reward_wrapper == "multi_stage":
                 env = KeyboardRewardDoneMultiStageWrapper(env)
             elif self.cfg.keyboard_reward_wrapper == "single_stage":
                 env = KeyboardRewardDoneWrapper(env)
 
-        env = RelativeFrame(env)
-        env = Quat2EulerWrapper(env)
+        if self.cfg.get("use_relative_frame", True):
+            env = RelativeFrame(env)
+        if self.cfg.get("use_euler_wrapper", True):
+            env = Quat2EulerWrapper(env)
         return env
 
     @staticmethod
@@ -231,7 +237,11 @@ class RealWorldEnv(gym.Env):
         raw_images.pop(self.main_image_key)
 
         if raw_images:
-            obs["extra_view_images"] = np.stack(list(raw_images.values()), axis=1)
+            extra_imgs = list(raw_images.values())
+            obs["extra_view_images"] = np.stack(extra_imgs, axis=1)
+            obs["wrist_images"] = extra_imgs[0]
+        else:
+            obs["wrist_images"] = None
 
         obs = to_tensor(obs)
         obs["task_descriptions"] = self.task_descriptions

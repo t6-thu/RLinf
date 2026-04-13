@@ -1,0 +1,171 @@
+Collecting numpy<2.0,>=1.22.4
+  Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Requirement already satisfied: rich in ./.venv/lib/python3.11/site-packages (13.9.4)
+Collecting beartype==0.19.0
+  Using cached beartype-0.19.0-py3-none-any.whl.metadata (32 kB)
+Collecting chex==0.1.90
+  Using cached chex-0.1.90-py3-none-any.whl.metadata (18 kB)
+Collecting equinox
+  Using cached equinox-0.13.6-py3-none-any.whl.metadata (19 kB)
+Collecting jaxtyping==0.2.36
+  Using cached jaxtyping-0.2.36-py3-none-any.whl.metadata (6.5 kB)
+Collecting ml-collections==1.0.0
+  Using cached ml_collections-1.0.0-py3-none-any.whl.metadata (22 kB)
+Collecting numpydantic
+  Using cached numpydantic-1.8.0-py3-none-any.whl.metadata (17 kB)
+Collecting openpi-client
+  Using cached openpi_client-0.1.2-py3-none-any.whl.metadata (509 bytes)
+Collecting orbax-checkpoint==0.11.13
+  Using cached orbax_checkpoint-0.11.13-py3-none-any.whl.metadata (2.0 kB)
+Collecting polars
+  Using cached polars-1.39.3-py3-none-any.whl.metadata (10 kB)
+Collecting sentencepiece
+  Using cached sentencepiece-0.2.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting treescope
+  Using cached treescope-0.1.10-py3-none-any.whl.metadata (6.6 kB)
+Collecting tyro
+  Using cached tyro-1.0.12-py3-none-any.whl.metadata (12 kB)
+Collecting augmax
+  Using cached augmax-0.4.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting gym-aloha
+  Using cached gym_aloha-0.1.3-py3-none-any.whl.metadata (7.2 kB)
+Collecting jax==0.5.3
+  Using cached jax-0.5.3-py3-none-any.whl.metadata (22 kB)
+Collecting jaxlib==0.5.3
+  Using cached jaxlib-0.5.3-cp311-cp311-manylinux2014_x86_64.whl.metadata (1.2 kB)
+Requirement already satisfied: absl-py>=0.9.0 in ./.venv/lib/python3.11/site-packages (from chex==0.1.90) (2.4.0)
+Requirement already satisfied: typing_extensions>=4.2.0 in ./.venv/lib/python3.11/site-packages (from chex==0.1.90) (4.15.0)
+Collecting toolz>=0.9.0 (from chex==0.1.90)
+  Using cached toolz-1.1.0-py3-none-any.whl.metadata (5.1 kB)
+Requirement already satisfied: six in ./.venv/lib/python3.11/site-packages (from ml-collections==1.0.0) (1.17.0)
+Requirement already satisfied: PyYAML in ./.venv/lib/python3.11/site-packages (from ml-collections==1.0.0) (6.0.3)
+Requirement already satisfied: etils[epath,epy] in ./.venv/lib/python3.11/site-packages (from orbax-checkpoint==0.11.13) (1.13.0)
+Requirement already satisfied: msgpack in ./.venv/lib/python3.11/site-packages (from orbax-checkpoint==0.11.13) (1.1.2)
+Collecting tensorstore>=0.1.71 (from orbax-checkpoint==0.11.13)
+  Using cached tensorstore-0.1.82-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting nest_asyncio (from orbax-checkpoint==0.11.13)
+  Using cached nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: protobuf in ./.venv/lib/python3.11/site-packages (from orbax-checkpoint==0.11.13) (6.33.5)
+Collecting humanize (from orbax-checkpoint==0.11.13)
+  Using cached humanize-4.15.0-py3-none-any.whl.metadata (7.8 kB)
+Requirement already satisfied: simplejson>=3.16.0 in ./.venv/lib/python3.11/site-packages (from orbax-checkpoint==0.11.13) (3.20.2)
+Requirement already satisfied: ml_dtypes>=0.4.0 in ./.venv/lib/python3.11/site-packages (from jax==0.5.3) (0.5.4)
+Requirement already satisfied: opt_einsum in ./.venv/lib/python3.11/site-packages (from jax==0.5.3) (3.4.0)
+Requirement already satisfied: scipy>=1.11.1 in ./.venv/lib/python3.11/site-packages (from jax==0.5.3) (1.17.1)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./.venv/lib/python3.11/site-packages (from rich) (4.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./.venv/lib/python3.11/site-packages (from rich) (2.19.2)
+Collecting wadler-lindig>=0.1.0 (from equinox)
+  Using cached wadler_lindig-0.1.7-py3-none-any.whl.metadata (17 kB)
+Requirement already satisfied: pydantic>=2.7.0 in ./.venv/lib/python3.11/site-packages (from numpydantic) (2.12.5)
+Requirement already satisfied: dm-tree>=0.1.8 in ./.venv/lib/python3.11/site-packages (from openpi-client) (0.1.9)
+Requirement already satisfied: pillow>=9.0.0 in ./.venv/lib/python3.11/site-packages (from openpi-client) (12.1.1)
+Collecting websockets>=11.0 (from openpi-client)
+  Downloading websockets-16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+Collecting polars-runtime-32==1.39.3 (from polars)
+  Using cached polars_runtime_32-1.39.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.5 kB)
+Requirement already satisfied: docstring-parser>=0.15 in ./.venv/lib/python3.11/site-packages (from tyro) (0.17.0)
+Collecting typeguard>=4.0.0 (from tyro)
+  Using cached typeguard-4.5.1-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: einops>=0.3 in ./.venv/lib/python3.11/site-packages (from augmax) (0.8.2)
+Collecting dm-control>=1.0.15 (from gym-aloha)
+  Using cached dm_control-1.0.38-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: gymnasium>=0.29.1 in ./.venv/lib/python3.11/site-packages (from gym-aloha) (0.29.1)
+Requirement already satisfied: imageio>=2.34.0 in ./.venv/lib/python3.11/site-packages (from imageio[ffmpeg]>=2.34.0->gym-aloha) (2.37.2)
+Requirement already satisfied: mujoco>=3.0.0 in ./.venv/lib/python3.11/site-packages (from gym-aloha) (3.5.0)
+Collecting dm-env (from dm-control>=1.0.15->gym-aloha)
+  Using cached dm_env-1.6-py3-none-any.whl.metadata (966 bytes)
+Requirement already satisfied: glfw in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (2.10.0)
+Collecting labmaze (from dm-control>=1.0.15->gym-aloha)
+  Using cached labmaze-1.0.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (278 bytes)
+Requirement already satisfied: lxml in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (6.0.2)
+Collecting mujoco>=3.0.0 (from gym-aloha)
+  Using cached mujoco-3.6.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+Requirement already satisfied: pyopengl>=3.1.4 in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (3.1.10)
+Requirement already satisfied: pyparsing>=3.0.0 in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (3.3.2)
+Requirement already satisfied: requests in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (2.32.5)
+Requirement already satisfied: setuptools!=50.0.0 in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (75.8.2)
+Requirement already satisfied: tqdm in ./.venv/lib/python3.11/site-packages (from dm-control>=1.0.15->gym-aloha) (4.67.3)
+Requirement already satisfied: attrs>=18.2.0 in ./.venv/lib/python3.11/site-packages (from dm-tree>=0.1.8->openpi-client) (25.4.0)
+Requirement already satisfied: wrapt>=1.11.2 in ./.venv/lib/python3.11/site-packages (from dm-tree>=0.1.8->openpi-client) (2.1.1)
+Requirement already satisfied: cloudpickle>=1.2.0 in ./.venv/lib/python3.11/site-packages (from gymnasium>=0.29.1->gym-aloha) (3.1.2)
+Requirement already satisfied: farama-notifications>=0.0.1 in ./.venv/lib/python3.11/site-packages (from gymnasium>=0.29.1->gym-aloha) (0.0.4)
+Requirement already satisfied: imageio-ffmpeg in ./.venv/lib/python3.11/site-packages (from imageio[ffmpeg]>=2.34.0->gym-aloha) (0.6.0)
+Requirement already satisfied: psutil in ./.venv/lib/python3.11/site-packages (from imageio[ffmpeg]>=2.34.0->gym-aloha) (7.2.2)
+Requirement already satisfied: mdurl~=0.1 in ./.venv/lib/python3.11/site-packages (from markdown-it-py>=2.2.0->rich) (0.1.2)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.11/site-packages (from pydantic>=2.7.0->numpydantic) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in ./.venv/lib/python3.11/site-packages (from pydantic>=2.7.0->numpydantic) (2.41.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./.venv/lib/python3.11/site-packages (from pydantic>=2.7.0->numpydantic) (0.4.2)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.11/site-packages (from etils[epath,epy]->orbax-checkpoint==0.11.13) (2025.3.0)
+Requirement already satisfied: importlib_resources in ./.venv/lib/python3.11/site-packages (from etils[epath,epy]->orbax-checkpoint==0.11.13) (6.5.2)
+Requirement already satisfied: zipp in ./.venv/lib/python3.11/site-packages (from etils[epath,epy]->orbax-checkpoint==0.11.13) (3.23.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.11/site-packages (from requests->dm-control>=1.0.15->gym-aloha) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in ./.venv/lib/python3.11/site-packages (from requests->dm-control>=1.0.15->gym-aloha) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in ./.venv/lib/python3.11/site-packages (from requests->dm-control>=1.0.15->gym-aloha) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in ./.venv/lib/python3.11/site-packages (from requests->dm-control>=1.0.15->gym-aloha) (2026.1.4)
+Downloading beartype-0.19.0-py3-none-any.whl (1.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 7.5 MB/s  0:00:00
+
+Downloading chex-0.1.90-py3-none-any.whl (101 kB)
+Downloading jaxtyping-0.2.36-py3-none-any.whl (55 kB)
+Downloading ml_collections-1.0.0-py3-none-any.whl (76 kB)
+Downloading orbax_checkpoint-0.11.13-py3-none-any.whl (442 kB)
+Downloading jax-0.5.3-py3-none-any.whl (2.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 15.2 MB/s  0:00:00
+
+Downloading jaxlib-0.5.3-cp311-cp311-manylinux2014_x86_64.whl (105.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 105.1/105.1 MB 34.8 MB/s  0:00:03
+
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 34.5 MB/s  0:00:00
+
+Downloading equinox-0.13.6-py3-none-any.whl (182 kB)
+Downloading numpydantic-1.8.0-py3-none-any.whl (87 kB)
+Downloading openpi_client-0.1.2-py3-none-any.whl (13 kB)
+Downloading polars-1.39.3-py3-none-any.whl (823 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 824.0/824.0 kB 24.7 MB/s  0:00:00
+
+Downloading polars_runtime_32-1.39.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (46.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.9/46.9 MB 35.2 MB/s  0:00:01
+
+Downloading sentencepiece-0.2.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 31.3 MB/s  0:00:00
+
+Downloading treescope-0.1.10-py3-none-any.whl (182 kB)
+Downloading tyro-1.0.12-py3-none-any.whl (185 kB)
+Downloading augmax-0.4.1-py3-none-any.whl (17 kB)
+Downloading gym_aloha-0.1.3-py3-none-any.whl (447 kB)
+Downloading dm_control-1.0.38-py3-none-any.whl (56.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.4/56.4 MB 32.7 MB/s  0:00:01
+
+Downloading mujoco-3.6.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 31.4 MB/s  0:00:00
+
+Downloading tensorstore-0.1.82-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (20.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.9/20.9 MB 35.9 MB/s  0:00:00
+
+Downloading toolz-1.1.0-py3-none-any.whl (58 kB)
+Using cached typeguard-4.5.1-py3-none-any.whl (36 kB)
+Downloading wadler_lindig-0.1.7-py3-none-any.whl (20 kB)
+Downloading websockets-16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (184 kB)
+Using cached dm_env-1.6-py3-none-any.whl (26 kB)
+Downloading humanize-4.15.0-py3-none-any.whl (132 kB)
+Downloading labmaze-1.0.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 33.1 MB/s  0:00:00
+
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Installing collected packages: websockets, wadler-lindig, typeguard, toolz, sentencepiece, polars-runtime-32, numpy, nest_asyncio, ml-collections, jaxtyping, humanize, beartype, tyro, treescope, polars, labmaze, tensorstore, openpi-client, numpydantic, mujoco, jaxlib, dm-env, jax, dm-control, orbax-checkpoint, gym-aloha, equinox, chex, augmax
+  Attempting uninstall: typeguard
+    Found existing installation: typeguard 2.13.3
+    Uninstalling typeguard-2.13.3:
+      Successfully uninstalled typeguard-2.13.3
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.4.2
+    Uninstalling numpy-2.4.2:
+      Successfully uninstalled numpy-2.4.2
+  Attempting uninstall: mujoco
+    Found existing installation: mujoco 3.5.0
+    Uninstalling mujoco-3.5.0:
+      Successfully uninstalled mujoco-3.5.0
+
+
+Successfully installed augmax-0.4.1 beartype-0.19.0 chex-0.1.90 dm-control-1.0.38 dm-env-1.6 equinox-0.13.6 gym-aloha-0.1.3 humanize-4.15.0 jax-0.5.3 jaxlib-0.5.3 jaxtyping-0.2.36 labmaze-1.0.6 ml-collections-1.0.0 mujoco-3.6.0 nest_asyncio-1.6.0 numpy-1.26.4 numpydantic-1.8.0 openpi-client-0.1.2 orbax-checkpoint-0.11.13 polars-1.39.3 polars-runtime-32-1.39.3 sentencepiece-0.2.1 tensorstore-0.1.82 toolz-1.1.0 treescope-0.1.10 typeguard-4.5.1 tyro-1.0.12 wadler-lindig-0.1.7 websockets-16.0
